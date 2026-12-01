@@ -182,14 +182,17 @@ durability.no_partial_after_crash: {conformance: not_required, concurrency: not_
 import.roundtrip_lossless: {conformance: not_required, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: missing, security: not_required, operations: not_required}
 query.errors_match: {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 query.matches_postgres: {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
+query.numeric_division: {conformance: failing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 replication.no_lost_commit: {conformance: not_required, concurrency: not_required, versioning: not_required, faults: missing, compatibility: not_required, security: not_required, operations: missing}
 replication.replica_consistent: {conformance: not_required, concurrency: not_required, versioning: not_required, faults: missing, compatibility: not_required, security: not_required, operations: missing}
 schema.constraint_enforced: {conformance: missing, concurrency: missing, versioning: missing, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 schema.ddl_atomic: {conformance: missing, concurrency: not_required, versioning: not_required, faults: missing, compatibility: not_required, security: not_required, operations: not_required}
 schema.ddl_preserves_data: {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
+schema.drop_refuses_dependents: {conformance: failing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 schema.index_transparent: {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 schema.sequence_unique: {conformance: missing, concurrency: missing, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 server.no_panic: {conformance: missing, concurrency: missing, versioning: not_required, faults: missing, compatibility: not_required, security: not_required, operations: not_required}
+server.statement_stoppable: {conformance: failing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 server.upgrade_preserves: {conformance: not_required, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: missing}
 sql.command/ABORT: {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}
 "sql.command/ALTER AGGREGATE": {conformance: missing, concurrency: not_required, versioning: not_required, faults: not_required, compatibility: not_required, security: not_required, operations: not_required}

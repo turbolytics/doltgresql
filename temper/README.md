@@ -42,7 +42,7 @@ with a clear error and changes nothing.
 `temper/recipe/lattices_from_docs.py` rebuilds the four page lattices and the
 subjects' answers from the docs.
 
-**47 invariants** (`temper/invariants.yml`) in eight families: answers,
+**50 invariants** (`temper/invariants.yml`) in eight families: answers,
 schema, transactions (Jepsen's anomalies G0 to G2-item, per isolation level),
 durability, versioning, sharing, access, and compatibility. Each names the
 user issues that show it matters.
@@ -154,6 +154,24 @@ branch has its permission row, and no failed creation left one.
   same): `dolt.commits` omits commits no branch reaches (about 150 per run),
   though its docs say it "shows ALL commits".
 
+**Answers: three differences from PostgreSQL 17** (`temper/scenarios/answers.yml`,
+oracle `temper/recipe/oracle/pg_parity.py`). Each scenario is a one-command
+repro. All three pass on PostgreSQL 17 and fail on Doltgres 1.5.3 and main.
+
+- `answers.drop_domain`: `DROP DOMAIN` drops a domain another domain is built
+  on (PostgreSQL refuses with 2BP01). After that, every query of `pg_type` in
+  that database fails with "unable to resolve type `domaindroptest` during
+  deserialization", and so does dropping the dependent domain.
+- `answers.statement_stop`: `SELECT pg_sleep(3)` runs 3 s under
+  `statement_timeout = 1000`. `SELECT pg_sleep(10)` runs 10 s after a cancel
+  request at 2 s. `SELECT generate_series(1, generate_series(1, 3))` never
+  answers (PostgreSQL returns 6 rows), and neither the timeout nor a cancel
+  ends it.
+- `answers.numeric_division`: numeric division keeps about 16 significant
+  digits. `123456789012345678.91::numeric(20,2) / 4` returns
+  `30864197253086420` (PostgreSQL: `30864197253086419.73`). Multiplication
+  and ordinary amounts match.
+
 **Doltgres main** is built from this checkout by
 `temper/recipe/build_main.sh` (its binary reports 1.5.2, so the map
 identifies it by commit). It matches 1.5.3 on every check so far, including
@@ -174,4 +192,7 @@ With Temper v0.1.9 or later (the matrix splits into an index and group pages):
     temper run --level versioning -- temper scenarios run --scenario vc.model
     temper run --level faults -- temper scenarios run --scenario durability.crash
     temper run --level faults -- temper scenarios run --scenario vc.crash
+    temper run --level conformance -- temper scenarios run --scenario answers.drop_domain
+    temper run --level conformance -- temper scenarios run --scenario answers.statement_stop
+    temper run --level conformance -- temper scenarios run --scenario answers.numeric_division
     temper matrix --all-levels

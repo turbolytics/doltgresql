@@ -4,9 +4,9 @@
 
 [All groups](../../MATRIX.md)
 
-**20 features, 2 invariants and 0 lattices in group `query`.**
+**20 features, 3 invariants and 0 lattices in group `query`.**
 
-✅ 2 covered · ❌ 0 failing · ⬜ 27 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
+✅ 3 covered · ❌ 2 failing · ⬜ 27 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
 
 Each cell is one claim in `temper/` at one level. It is covered when a test that ran
 at that level passed and none failed: a skip proves nothing, and a pass never hides
@@ -20,6 +20,8 @@ a failure. Regenerate with `temper matrix`.
 
 | Status | Kind | Item | Subject | Level | Note |
 | --- | --- | --- | --- | --- | --- |
+| ❌ failing | invariant | `query.numeric_division` | `doltgres.main` | `conformance` |  |
+| ❌ failing | invariant | `query.numeric_division` | `doltgres.release` | `conformance` |  |
 | ⬜ missing | feature | `query.delete` |  | `conformance` |  |
 | ⬜ missing | feature | `query.delete.using` |  | `conformance` |  |
 | ⬜ missing | feature | `query.explain` |  | `conformance` |  |
@@ -85,6 +87,8 @@ What the system must never do, or must always do, for each subject it applies to
 | --- | --- | --- | --- | --- | --- |
 | [`query.errors_match`](#inv-query.errors_match) | answers | `conformance` | ⬜ | ⬜ | ⬜ |
 | [`query.matches_postgres`](#inv-query.matches_postgres) | answers | `conformance` | ⬜ | ⬜ | ⬜ |
+| [`query.numeric_division`](#inv-query.numeric_division) | answers | `conformance` | ❌ | ❌ | ✅ |
 
 - <a id="inv-query.errors_match"></a>**`query.errors_match`** · answers — Input PostgreSQL rejects is rejected with the same SQLSTATE class, never silently accepted or altered.
 - <a id="inv-query.matches_postgres"></a>**`query.matches_postgres`** · answers — A supported statement returns the rows, types and NULLs PostgreSQL returns for the same data, in the same order when ORDER BY fixes it.
+- <a id="inv-query.numeric_division"></a>**`query.numeric_division`** · answers — numeric division returns the digits PostgreSQL returns, including past 16 significant digits.

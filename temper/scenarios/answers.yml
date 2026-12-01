@@ -1,0 +1,75 @@
+# Single-client answers compared with PostgreSQL 17. Each scenario is the
+# one-command repro for one difference, and passes on PostgreSQL.
+#
+#   temper scenarios run --scenario answers.drop_domain --subject doltgres.release --build
+#
+- id: answers.drop_domain
+  runner: temper
+  name: DROP DOMAIN refuses a domain another domain is built on, and pg_type stays readable
+  description: >
+    In a fresh database: CREATE DOMAIN domaindroptest int4; CREATE DOMAIN
+    dependenttypetest domaindroptest; DROP DOMAIN domaindroptest. PostgreSQL
+    refuses the drop with SQLSTATE 2BP01. The check then reads pg_type twice
+    and drops the dependent domain; an accepted drop and each statement that
+    fails afterwards is a violation.
+  compose: temper/compose.yml
+  subjects:
+    postgres.reference: {db_postgres: 1}
+    doltgres.release: {db_release: 1}
+    doltgres.main: {db_main: 1}
+  covers: [schema.drop_refuses_dependents]
+  events:
+    - up: {$subject: true}
+    - wait_until: {ready: ["{subject}"], equals: "1", timeout: 180s}
+    - check:
+        results:
+          pg_parity: ["{subject}", drop_domain]
+          decides: [schema.drop_refuses_dependents]
+
+- id: answers.statement_stop
+  runner: temper
+  name: statement_timeout and a cancel request each end a running statement
+  description: >
+    Three statements, each on its own connection. SELECT pg_sleep(3) under
+    statement_timeout = 1000 must fail with 57014 within 2 s. SELECT
+    pg_sleep(10) must fail with 57014 within 4 s of a cancel request sent at
+    2 s. SELECT generate_series(1, generate_series(1, 3)) must return its 6
+    rows; it runs under statement_timeout = 1000 with a cancel request at
+    5 s, and the check gives up after 20 s. Each statement that is not ended
+    or does not answer is a violation.
+  compose: temper/compose.yml
+  subjects:
+    postgres.reference: {db_postgres: 1}
+    doltgres.release: {db_release: 1}
+    doltgres.main: {db_main: 1}
+  covers: [server.statement_stoppable]
+  events:
+    - up: {$subject: true}
+    - wait_until: {ready: ["{subject}"], equals: "1", timeout: 180s}
+    - check:
+        results:
+          pg_parity: ["{subject}", stop]
+          decides: [server.statement_stoppable]
+
+- id: answers.numeric_division
+  runner: temper
+  name: numeric division returns the digits PostgreSQL returns
+  description: >
+    Six numeric expressions, compared as text with PostgreSQL 17's answers:
+    four divisions whose results need more than 16 significant digits (one on
+    a stored numeric(30,4) column), the same column multiplied by 0.01, and
+    one division of an ordinary amount. Each answer that differs is a
+    violation.
+  compose: temper/compose.yml
+  subjects:
+    postgres.reference: {db_postgres: 1}
+    doltgres.release: {db_release: 1}
+    doltgres.main: {db_main: 1}
+  covers: [query.numeric_division]
+  events:
+    - up: {$subject: true}
+    - wait_until: {ready: ["{subject}"], equals: "1", timeout: 180s}
+    - check:
+        results:
+          pg_parity: ["{subject}", numeric]
+          decides: [query.numeric_division]

@@ -4,9 +4,9 @@
 
 [All groups](../../MATRIX.md)
 
-**30 features, 5 invariants and 0 lattices in group `schema`.**
+**30 features, 6 invariants and 0 lattices in group `schema`.**
 
-✅ 0 covered · ❌ 0 failing · ⬜ 57 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
+✅ 1 covered · ❌ 2 failing · ⬜ 57 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
 
 Each cell is one claim in `temper/` at one level. It is covered when a test that ran
 at that level passed and none failed: a skip proves nothing, and a pass never hides
@@ -20,6 +20,8 @@ a failure. Regenerate with `temper matrix`.
 
 | Status | Kind | Item | Subject | Level | Note |
 | --- | --- | --- | --- | --- | --- |
+| ❌ failing | invariant | `schema.drop_refuses_dependents` | `doltgres.main` | `conformance` |  |
+| ❌ failing | invariant | `schema.drop_refuses_dependents` | `doltgres.release` | `conformance` |  |
 | ⬜ missing | feature | `schema.cast` |  | `conformance` |  |
 | ⬜ missing | feature | `schema.column.default` |  | `conformance` |  |
 | ⬜ missing | feature | `schema.column.generated` |  | `conformance` |  |
@@ -128,11 +130,13 @@ Where a row names several levels, each cell shows one mark per level, in that or
 | [`schema.constraint_enforced`](#inv-schema.constraint_enforced) | schema | `conformance`, `concurrency`, `versioning` | ⬜ ⬜ ⬜ | ⬜ ⬜ ⬜ | ⬜ ⬜ ⬜ |
 | [`schema.ddl_atomic`](#inv-schema.ddl_atomic) | schema | `conformance`, `faults` | ⬜ ⬜ | ⬜ ⬜ | ⬜ ⬜ |
 | [`schema.ddl_preserves_data`](#inv-schema.ddl_preserves_data) | schema | `conformance` | ⬜ | ⬜ | ⬜ |
+| [`schema.drop_refuses_dependents`](#inv-schema.drop_refuses_dependents) | answers | `conformance` | ❌ | ❌ | ✅ |
 | [`schema.index_transparent`](#inv-schema.index_transparent) | schema | `conformance` | ⬜ | ⬜ | ⬜ |
 | [`schema.sequence_unique`](#inv-schema.sequence_unique) | schema | `conformance`, `concurrency` | ⬜ ⬜ | ⬜ ⬜ | ⬜ ⬜ |
 
 - <a id="inv-schema.constraint_enforced"></a>**`schema.constraint_enforced`** · schema — Every declared constraint holds on every write path: INSERT, UPDATE, upsert, COPY, merge and cherry-pick.
 - <a id="inv-schema.ddl_atomic"></a>**`schema.ddl_atomic`** · schema — A failed DDL statement leaves no partial change.
 - <a id="inv-schema.ddl_preserves_data"></a>**`schema.ddl_preserves_data`** · schema — ALTER changes existing values only as PostgreSQL would.
+- <a id="inv-schema.drop_refuses_dependents"></a>**`schema.drop_refuses_dependents`** · answers — DROP refuses an object another object depends on unless CASCADE is given, and the catalog stays readable.
 - <a id="inv-schema.index_transparent"></a>**`schema.index_transparent`** · schema — An index never changes a query's result.
 - <a id="inv-schema.sequence_unique"></a>**`schema.sequence_unique`** · schema — nextval never returns a value twice, under concurrency too, and respects setval.

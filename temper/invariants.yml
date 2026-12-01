@@ -15,6 +15,21 @@ invariants:
     family: answers
     requires: [conformance]
     # users hit it: #3707, #3708, #3715
+  - id: query.numeric_division
+    claim: numeric division returns the digits PostgreSQL returns, including past 16 significant digits.
+    applies_to: database
+    family: answers
+    requires: [conformance]
+  - id: server.statement_stoppable
+    claim: statement_timeout and a cancel request each end a running statement.
+    applies_to: database
+    family: answers
+    requires: [conformance]
+  - id: schema.drop_refuses_dependents
+    claim: DROP refuses an object another object depends on unless CASCADE is given, and the catalog stays readable.
+    applies_to: database
+    family: answers
+    requires: [conformance]
   - id: server.no_panic
     claim: No statement panics the server or ends the connection with an internal error.
     applies_to: database

@@ -4,9 +4,9 @@
 
 [All groups](../../MATRIX.md)
 
-**10 features, 2 invariants and 0 lattices in group `server`.**
+**10 features, 3 invariants and 0 lattices in group `server`.**
 
-✅ 1 covered · ❌ 0 failing · ⬜ 22 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
+✅ 2 covered · ❌ 2 failing · ⬜ 22 missing · ☑️ 0 exempt · ⛔ 0 unsupported · ⏳ 0 unenforced
 
 Each cell is one claim in `temper/` at one level. It is covered when a test that ran
 at that level passed and none failed: a skip proves nothing, and a pass never hides
@@ -20,6 +20,8 @@ a failure. Regenerate with `temper matrix`.
 
 | Status | Kind | Item | Subject | Level | Note |
 | --- | --- | --- | --- | --- | --- |
+| ❌ failing | invariant | `server.statement_stoppable` | `doltgres.main` | `conformance` |  |
+| ❌ failing | invariant | `server.statement_stoppable` | `doltgres.release` | `conformance` |  |
 | ⬜ missing | feature | `server.config.env` |  | `operations` |  |
 | ⬜ missing | feature | `server.config.file` |  | `operations` |  |
 | ⬜ missing | feature | `server.database.create` |  | `conformance` |  |
@@ -71,7 +73,9 @@ Where a row names several levels, each cell shows one mark per level, in that or
 | Invariant | Family | Levels | `doltgres.main` | `doltgres.release` | `postgres.reference` |
 | --- | --- | --- | --- | --- | --- |
 | [`server.no_panic`](#inv-server.no_panic) | answers | `conformance`, `concurrency`, `faults` | ⬜ ⬜ ⬜ | ⬜ ⬜ ⬜ | ⬜ ⬜ ⬜ |
+| [`server.statement_stoppable`](#inv-server.statement_stoppable) | answers | `conformance` | ❌ | ❌ | ✅ |
 | [`server.upgrade_preserves`](#inv-server.upgrade_preserves) | sharing | `operations` | ⬜ | ⬜ | — |
 
 - <a id="inv-server.no_panic"></a>**`server.no_panic`** · answers — No statement panics the server or ends the connection with an internal error.
+- <a id="inv-server.statement_stoppable"></a>**`server.statement_stoppable`** · answers — statement_timeout and a cancel request each end a running statement.
 - <a id="inv-server.upgrade_preserves"></a>**`server.upgrade_preserves`** · sharing — A database written by the previous release opens and reads the same on the new one.
